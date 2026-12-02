@@ -1,0 +1,42 @@
+flowchart TB
+    subgraph L1["1 · DATA SOURCE LAYER"]
+        direction LR
+        X1@{ shape: doc, label: "companies.xlsx<br/><small>92 companies</small>" }
+        X2@{ shape: doc, label: "sectors.xlsx<br/><small>sector mapping</small>" }
+        X3@{ shape: doc, label: "profitandloss.xlsx<br/><small>1,276 rows</small>" }
+        X4@{ shape: doc, label: "balancesheet.xlsx<br/><small>1,312 rows</small>" }
+        X1 ~~~ X2 ~~~ X3 ~~~ X4
+    end
+
+    subgraph L2["2 · ETL LAYER  —  src/loader.py"]
+        direction LR
+        E1["<b>Extract</b><br/>pandas.read_excel()"] --> E2["<b>Transform</b><br/>parse_year() · drop TTM rows<br/>drop unknown tickers · de-duplicate"] --> E3["<b>Load</b><br/>schema.sql + DataFrame.to_sql()"]
+    end
+
+    subgraph L3["3 · STORAGE LAYER"]
+        DB[("<b>SQLite — scorecard.db</b><br/>companies · profit_loss<br/>balance_sheet · scorecard")]
+    end
+
+    subgraph L4["4 · ANALYTICS LAYER"]
+        direction LR
+        M["<b>metrics.py</b><br/>ROE · Net Margin · Debt/Equity<br/>3-yr Sales & Profit CAGR"] --> S["<b>scoring.py</b><br/>0–20 points per metric<br/>0–100 score · Grade A–D"] --> F["<b>screener.py</b><br/>multi-criteria filters<br/>sector summary"]
+        C{{"<b>config.py</b><br/>thresholds & bands"}} -.-> S
+    end
+
+    subgraph L5["5 · PRESENTATION LAYER"]
+        direction LR
+        W["<b>Streamlit Dashboard</b><br/>app.py · 5 pages"]
+        R["<b>Excel Report</b><br/>health_scorecard.xlsx"]
+    end
+
+    L1 ==> L2 ==> L3 ==> L4 ==> L5
+    L5 <==> U(["<b>Analyst / Investor</b><br/>web browser"])
+
+    classDef src fill:#E8E8E8,stroke:#555555,color:#111
+    classDef store fill:#FFFFFF,stroke:#555555,color:#111
+    classDef ui fill:#F2F2F2,stroke:#333333,color:#111
+    classDef ext fill:#FFFFFF,stroke:#333333,stroke-width:2px,color:#111
+    class X1,X2,X3,X4 src
+    class DB store
+    class W,R ui
+    class U ext

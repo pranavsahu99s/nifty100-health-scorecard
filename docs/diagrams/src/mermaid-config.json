@@ -1,0 +1,54 @@
+{
+  "theme": "base",
+  "themeVariables": {
+    "fontFamily": "Arial, Helvetica, sans-serif",
+    "fontSize": "20px",
+    "primaryColor": "#F2F2F2",
+    "primaryBorderColor": "#333333",
+    "primaryTextColor": "#111111",
+    "secondaryColor": "#E8E8E8",
+    "tertiaryColor": "#FFFFFF",
+    "lineColor": "#333333",
+    "clusterBkg": "#FAFAFA",
+    "clusterBorder": "#999999",
+    "edgeLabelBackground": "#FFFFFF",
+    "actorBkg": "#F2F2F2",
+    "actorBorder": "#333333",
+    "noteBkgColor": "#F2F2F2",
+    "noteBorderColor": "#777777"
+  },
+  "flowchart": {
+    "curve": "basis",
+    "padding": 10,
+    "nodeSpacing": 30,
+    "rankSpacing": 40,
+    "wrappingWidth": 260
+  },
+  "er": {
+    "minEntityWidth": 100,
+    "minEntityHeight": 60,
+    "entityPadding": 12,
+    "fontSize": 18
+  },
+  "sequence": {
+    "mirrorActors": false,
+    "showSequenceNumbers": true,
+    "actorMargin": 22,
+    "width": 120,
+    "boxMargin": 6,
+    "messageMargin": 30,
+    "messageFontSize": 18,
+    "actorFontSize": 18,
+    "noteFontSize": 16,
+    "wrap": false
+  },
+  "gantt": {
+    "barHeight": 24,
+    "barGap": 6,
+    "topPadding": 50,
+    "fontSize": 15,
+    "sectionFontSize": 16,
+    "leftPadding": 150,
+    "gridLineStartPadding": 30
+  }
+}

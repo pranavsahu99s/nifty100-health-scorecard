@@ -1,0 +1,22 @@
+flowchart TD
+    S([Start]) --> R["Read Excel file<br/><small>header on row 2 · lower-case column names</small>"]
+    R --> L{{"For each row"}}
+    L --> Q1{"parse_year()<br/>valid?"}
+    Q1 -- "No (TTM, 2024.5)" --> X1["Drop · count<br/>'bad year'"]
+    Q1 -- Yes --> Q2{"Company in<br/>master list?"}
+    Q2 -- No --> X2["Drop · count<br/>'unknown company'"]
+    Q2 -- Yes --> Q3{"(company, year)<br/>seen before?"}
+    Q3 -- Yes --> X3["Drop · count<br/>'duplicate'"]
+    Q3 -- No --> K["Keep row"]
+    X1 & X2 & X3 & K --> MORE{"More rows?"}
+    MORE -- Yes --> L
+    MORE -- No --> LD["Run schema.sql, insert tables<br/><small>primary and foreign keys enforced</small>"]
+    LD --> AU["Write data-audit table"]
+    AU --> E([End])
+
+    classDef term fill:#333333,stroke:#333333,color:#FFFFFF
+    classDef drop fill:#D9D9D9,stroke:#555555,color:#111
+    classDef dec fill:#E8E8E8,stroke:#555555,color:#111
+    class S,E term
+    class X1,X2,X3 drop
+    class Q1,Q2,Q3,MORE dec

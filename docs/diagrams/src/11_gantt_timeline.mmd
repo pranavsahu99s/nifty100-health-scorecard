@@ -1,0 +1,30 @@
+gantt
+    title Internship Work Plan — 20 June to 20 August 2026
+    dateFormat YYYY-MM-DD
+    axisFormat %d %b
+    tickInterval 1week
+
+    section Orientation
+    Induction & domain study (financial statements)  :a1, 2026-06-20, 7d
+    Dataset exploration & data-quality review       :a2, 2026-06-24, 8d
+
+    section Analysis & Design
+    Requirement analysis & metric selection          :b1, 2026-07-01, 6d
+    System design (architecture, DFD, ER, schema)    :b2, 2026-07-05, 6d
+
+    section Development
+    ETL module — loader.py & schema.sql              :c1, 2026-07-10, 8d
+    Metrics engine — metrics.py                      :c2, 2026-07-17, 6d
+    Scoring engine — scoring.py & config.py          :c3, 2026-07-22, 6d
+    Screener & Streamlit dashboard                   :c4, 2026-07-27, 11d
+
+    section Testing & Delivery
+    Unit, integration & UI tests (pytest)            :d1, 2026-08-05, 7d
+    Threshold tuning & bug fixing                    :d2, 2026-08-09, 5d
+    Documentation & online submission                :d3, 2026-08-13, 8d
+
+    section Milestones
+    Data pipeline ready      :milestone, m1, 2026-07-17, 0d
+    Scoring engine complete  :milestone, m2, 2026-07-27, 0d
+    Dashboard demo           :milestone, m3, 2026-08-06, 0d
+    Final submission         :milestone, m4, 2026-08-20, 0d

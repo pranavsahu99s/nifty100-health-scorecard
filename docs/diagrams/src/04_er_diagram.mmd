@@ -1,0 +1,41 @@
+erDiagram
+    direction LR
+    COMPANIES ||--o{ PROFIT_LOSS : "reports yearly"
+    COMPANIES ||--o{ BALANCE_SHEET : "reports yearly"
+    COMPANIES ||--|| SCORECARD : "is rated in"
+
+    COMPANIES {
+        TEXT company_id PK
+        TEXT company_name
+        TEXT sector
+        TEXT sub_sector
+        TEXT website
+    }
+    PROFIT_LOSS {
+        TEXT company_id PK,FK
+        TEXT year PK
+        REAL sales
+        REAL expenses
+        REAL operating_profit
+        REAL net_profit
+        REAL eps
+    }
+    BALANCE_SHEET {
+        TEXT company_id PK,FK
+        TEXT year PK
+        REAL equity_capital
+        REAL reserves
+        REAL borrowings
+        REAL total_assets
+    }
+    SCORECARD {
+        TEXT company_id PK,FK
+        REAL roe
+        REAL net_margin
+        REAL debt_to_equity
+        REAL sales_cagr_3y
+        REAL profit_cagr_3y
+        REAL health_score
+        TEXT grade
+        INTEGER rank
+    }

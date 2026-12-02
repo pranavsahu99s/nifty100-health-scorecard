@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+data/scorecard.db
+output/
+.ruff_cache/
+.env
+*.log
+# Internship report, presentations and certificate stay private
+docs/report/
+docs/presentation/

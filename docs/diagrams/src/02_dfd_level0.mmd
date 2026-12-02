@@ -1,0 +1,16 @@
+flowchart LR
+    A["<b>Bluestock Data Team</b><br/><i>External Entity</i>"]
+    P(("<b>0.0</b><br/>Nifty 100<br/>Health Scorecard<br/>System"))
+    U["<b>Analyst / Investor</b><br/><i>External Entity</i>"]
+    M["<b>Management / Reviewer</b><br/><i>External Entity</i>"]
+
+    A -- "Raw financial statements<br/>(4 Excel files)" --> P
+    P -- "Data audit report<br/>(rows dropped & reason)" --> A
+    U -- "Company selection,<br/>filter criteria" --> P
+    P -- "Health scores, grades,<br/>charts, screener results" --> U
+    P -- "Excel scorecard report" --> M
+
+    classDef ext fill:#FFFFFF,stroke:#333333,stroke-width:2px,color:#111
+    classDef proc fill:#F2F2F2,stroke:#333333,stroke-width:2px,color:#111
+    class A,U,M ext
+    class P proc

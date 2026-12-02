@@ -1,0 +1,36 @@
+flowchart TB
+    E1["<b>Bluestock</b><br/>Excel files"]
+    U["<b>Analyst /</b><br/><b>Investor</b>"]
+
+    P1("<b>1.0</b><br/>Extract &<br/>Clean Data")
+    P2("<b>2.0</b><br/>Compute<br/>Metrics")
+    P3("<b>3.0</b><br/>Score &<br/>Grade")
+    P4("<b>4.0</b><br/>Screen &<br/>Summarise")
+    P5("<b>5.0</b><br/>Present<br/>Results")
+
+    D1[("D1 · companies")]
+    D2[("D2 · profit_loss")]
+    D3[("D3 · balance_sheet")]
+    D4[("D4 · scorecard")]
+
+    E1 -- "raw rows" --> P1
+    P1 -- "92 companies" --> D1
+    P1 -- "1,073 clean P&L rows" --> D2
+    P1 -- "1,140 clean BS rows" --> D3
+    D2 -- "sales, net profit" --> P2
+    D3 -- "equity, reserves,<br/>borrowings" --> P2
+    P2 -- "5 metrics<br/>per company" --> P3
+    D1 -- "sector" --> P3
+    P3 -- "score, grade, rank" --> D4
+    D4 -- "scorecard rows" --> P4
+    U -- "filter criteria" --> P4
+    P4 -- "matching companies,<br/>sector averages" --> P5
+    D4 -- "report-card data" --> P5
+    P5 -- "dashboard pages,<br/>Excel report, CSV" --> U
+
+    classDef ext fill:#FFFFFF,stroke:#333333,stroke-width:2px,color:#111
+    classDef proc fill:#F2F2F2,stroke:#333333,stroke-width:2px,color:#111
+    classDef store fill:#FFFFFF,stroke:#555555,color:#111
+    class E1,U ext
+    class P1,P2,P3,P4,P5 proc
+    class D1,D2,D3,D4 store

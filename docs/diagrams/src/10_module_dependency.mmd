@@ -1,0 +1,25 @@
+flowchart TB
+    MAIN["<b>main.py</b><br/><small>pipeline entry point</small>"]
+    APP["<b>app.py</b><br/><small>dashboard entry point</small>"]
+    LOAD["<b>loader.py</b><br/><small>parse_year · clean_statement<br/>build_database</small>"]
+    MET["<b>metrics.py</b><br/><small>cagr · safe_divide<br/>company_metrics</small>"]
+    SCO["<b>scoring.py</b><br/><small>points_for · grade_for<br/>score_company · build_scorecard</small>"]
+    SCR["<b>screener.py</b><br/><small>screen · sector_summary</small>"]
+    CFG{{"<b>config.py</b><br/><small>paths · SCORING_RULES · GRADES</small>"}}
+    SQL[("<b>schema.sql</b>")]
+    TST["<b>tests/test_scorecard.py</b><br/><small>32 tests</small>"]
+
+    MAIN --> LOAD & MET & SCO & SCR
+    APP --> SCR
+    LOAD --> SQL
+    LOAD & MET & SCO & SCR & APP -.-> CFG
+    TST -.-> LOAD & MET & SCO & SCR & APP
+
+    classDef entry fill:#333333,stroke:#333333,color:#FFFFFF
+    classDef mod fill:#F2F2F2,stroke:#333333,color:#111
+    classDef cfg fill:#E8E8E8,stroke:#555555,color:#111
+    classDef test fill:#FFFFFF,stroke:#555555,color:#111
+    class MAIN,APP entry
+    class LOAD,MET,SCO,SCR mod
+    class CFG,SQL cfg
+    class TST test

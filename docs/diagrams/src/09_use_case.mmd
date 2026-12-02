@@ -1,0 +1,27 @@
+flowchart LR
+    AN["«actor»<br/><b>Analyst / Investor</b>"]
+    DA["«actor»<br/><b>Data Analyst<br/>(Intern)</b>"]
+
+    subgraph SYS["Nifty 100 Health Scorecard System"]
+        direction TB
+        UC1(["View market overview"])
+        UC2(["View company report card"])
+        UC3(["Screen companies by criteria"])
+        UC4(["Compare sectors"])
+        UC5(["Download results as CSV"])
+        UC6(["Read scoring methodology"])
+        UC7(["Run data pipeline"])
+        UC8(["Review data-audit report"])
+        UC9(["Tune scoring thresholds"])
+        UC10(["Run automated tests"])
+    end
+
+    AN --- UC1 & UC2 & UC3 & UC4 & UC6
+    UC3 -. "«extend»" .-> UC5
+    DA --- UC7 & UC8 & UC9 & UC10
+    UC7 -. "«include»" .-> UC8
+
+    classDef actor fill:#FFFFFF,stroke:#333333,stroke-width:2px,color:#111
+    classDef uc fill:#F2F2F2,stroke:#333333,color:#111
+    class AN,DA actor
+    class UC1,UC2,UC3,UC4,UC5,UC6,UC7,UC8,UC9,UC10 uc

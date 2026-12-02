@@ -1,0 +1,22 @@
+flowchart TD
+    S([Start]) --> I["earned = 0 · possible = 0"]
+    I --> LOOP{{"For each of the 5 metrics"}}
+    LOOP --> Q{"Skip this metric?<br/><small>value missing, or Debt/Equity<br/>for a Financials company</small>"}
+    Q -- Yes --> SKIP["Skip — not counted as zero"]
+    Q -- No --> B["Find first band reached<br/><small>e.g. ROE ≥ 25 % → 20 pts</small><br/>earned += points · possible += 20"]
+    SKIP --> NX{"More metrics?"}
+    B --> NX
+    NX -- Yes --> LOOP
+    NX -- No --> SCORE["score = earned ÷ possible × 100<br/><small>grade: A ≥ 75 · B ≥ 55 · C ≥ 40 · else D</small>"]
+    SCORE --> CF{"Metrics scored ≥ 4?"}
+    CF -- Yes --> HI["Confidence: High"]
+    CF -- No --> LO["Confidence: Low"]
+    HI & LO --> SAVE["Rank all companies<br/>save to scorecard table"]
+    SAVE --> E([End])
+
+    classDef term fill:#333333,stroke:#333333,color:#FFFFFF
+    classDef dec fill:#E8E8E8,stroke:#555555,color:#111
+    classDef skip fill:#D9D9D9,stroke:#555555,color:#111
+    class S,E term
+    class Q,NX,CF dec
+    class SKIP skip

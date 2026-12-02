@@ -1,0 +1,20 @@
+sequenceDiagram
+    actor U as User
+    participant B as Browser
+    participant A as app.py
+    participant S as screener.py
+    participant DB as SQLite
+
+    U->>B: open "Screener"
+    B->>A: page request
+    A->>DB: SELECT * FROM scorecard
+    DB-->>A: 92 rows (cached)
+    A-->>B: filters + table
+    U->>B: Grade A, ROE ≥ 20 %
+    B->>A: widgets changed (re-run)
+    A->>S: screen(df, filters)
+    S-->>A: filtered rows
+    A-->>B: "N companies match"
+    U->>B: Download as CSV
+    A-->>B: screener_result.csv
+    Note over A,DB: dashboard only reads the database

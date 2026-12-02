@@ -1,0 +1,22 @@
+sequenceDiagram
+    actor Dev as Analyst
+    participant Main as main.py
+    participant Load as loader.py
+    participant Met as metrics.py
+    participant Sco as scoring.py
+    participant DB as SQLite
+
+    Dev->>Main: python main.py
+    Main->>Load: build_database()
+    Load->>Load: read & clean 4 files
+    Load->>DB: schema.sql + insert rows
+    Load-->>Main: data-audit table
+    Main->>Met: compute_all_metrics()
+    Met->>DB: SELECT P&L JOIN BS
+    DB-->>Met: company-year rows
+    Met-->>Main: metrics (92 rows)
+    Main->>Sco: build_scorecard()
+    Sco-->>Main: score, grade, rank
+    Main->>DB: insert scorecard
+    Main->>Main: write Excel report
+    Main-->>Dev: "92 companies scored"
